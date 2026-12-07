@@ -342,8 +342,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docker run --rm local-build version
-          modules="$(docker run --rm local-build list-modules)"
+          docker run --rm local-build caddy version
+          modules="$(docker run --rm local-build caddy list-modules | tr -d '\r')"
           grep --fixed-strings --line-regexp --quiet 'dns.providers.desec' <<< "${modules}"
 
       - name: Tag and push Windows image
